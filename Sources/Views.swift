@@ -145,8 +145,11 @@ struct CreditsSheet: View {
             Text("Credits").font(RestoreTheme.heading)
             Text("Sample photographs are from the Library of Congress FSA/OWI Black-and-White Negatives collection. Gallery comparisons show color estimates made with Restore. Restore runs DnCNN and DDColor Tiny locally. Estimated colors may differ from the original scene.")
             VStack(alignment:.leading, spacing:4) {
+                Text("[Sponsored by TVC.Net](https://tvcnet.com/)")
                 Text("Developed by Jim Walker, @hackrepair")
                 Text("Never for sale. But your [donation](https://hackrepair.com/donations/buy-jim-a-coffee) is appreciated")
+                Text("[Learn more...](https://tvcnet.github.io/image-restore/)")
+                    .padding(.top, 8)
             }
             HStack {
                 Spacer()

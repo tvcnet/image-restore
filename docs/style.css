@@ -47,6 +47,47 @@ p { margin: 0 0 1em; }
 .compat, figcaption { font-size: .875rem; margin-top: .65rem; }
 figure { margin: 0; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1rem; }
+.tutorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.tutorial > div:first-child p { color: var(--muted); }
+.tutorial > div:first-child p:last-child { margin-bottom: 0; }
+.tutorial-player {
+  position: relative;
+  height: 0;
+  padding-top: 56.25%;
+  border-radius: .75rem;
+  background: #201c18;
+}
+.tutorial-cover, .tutorial-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+}
+.tutorial-cover img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.play-label {
+  position: absolute;
+  bottom: .8rem;
+  left: .8rem;
+  padding: .5rem .8rem;
+  border-radius: .4rem;
+  color: #211f1b;
+  background: #f7951f;
+  font-weight: 700;
+}
+.tutorial-cover:hover .play-label { background: #ffb34f; }
 .features { padding-bottom: 2.8rem; }
 .cards, .details { display: grid; gap: 1rem; }
 .cards { grid-template-columns: repeat(3, 1fr); }
@@ -54,6 +95,7 @@ figure img { display: block; width: 100%; height: auto; border: 1px solid var(--
 .cards p, .footer p { margin-bottom: 0; }
 .details { grid-template-columns: 1fr 1fr; padding-bottom: 3rem; }
 .footer { border-top: 1px solid var(--line); }
+.footer p + p { margin-top: .8rem; }
 @media (max-width: 48rem) {
-  .hero, .cards, .details { grid-template-columns: 1fr; }
+  .hero, .tutorial, .cards, .details { grid-template-columns: 1fr; }
 }

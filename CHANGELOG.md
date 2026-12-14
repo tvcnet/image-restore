@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.4
+
+- Add TVC.Net sponsorship and a project website link to the Credits sheet.
+- Add the one-minute video tutorial to the README and project website.
+
 ## 0.4.3
 
 - Use documented Library of Congress photographs for the public preview gallery.

@@ -7,44 +7,61 @@
   <meta property="og:title" content="Restore for Mac">
   <meta property="og:description" content="An offline photo restoration app for Apple silicon Macs.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tvcnet.github.io/image-restore/assets/tutorial.jpg">
+  <meta property="og:image:alt" content="Restore old photos on your Mac with a before-and-after example.">
   <link rel="canonical" href="https://tvcnet.github.io/image-restore/">
   <link rel="icon" href="assets/restore.png">
   <link rel="stylesheet" href="style.css">
+  <script src="tutorial.js" defer></script>
   <title>Restore for Mac</title>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap top">
     <a class="brand" href="./"><img src="assets/restore.png" width="42" height="42" alt="">Restore for Mac</a>
-    <nav aria-label="Project"><a href="#features">Features</a><a href="https://github.com/tvcnet/image-restore">GitHub</a></nav>
+    <nav aria-label="Project"><a href="#tutorial">Watch the demo</a><a href="#features">Features</a><a href="https://github.com/tvcnet/image-restore">GitHub</a></nav>
   </header>
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="headline">
       <div>
         <p class="eyebrow">Photo restoration for macOS</p>
         <h1 id="headline">Give old photos a second look.</h1>
-        <p class="intro">Clean up a scan, add a hint of color, or enlarge it up to 2×. Compare the result with the original before you export a copy.</p>
-        <a class="button" href="https://github.com/tvcnet/image-restore/releases">Get Restore for Mac</a>
-        <p class="compat">Free preview for Apple silicon · macOS 13 or later</p>
+        <p class="intro">Clean up an old scan and see what changed before you save a copy. Adjust noise reduction, try a little color, or enlarge a photo up to 2×, right on your Mac.</p>
+        <a class="button" href="https://github.com/tvcnet/image-restore/releases/latest">Get Restore for Mac</a>
+        <p class="compat">Free · Apple silicon (M1 or later) · macOS 13 Ventura or later</p>
       </div>
       <figure>
         <img src="assets/editor.jpg" width="900" height="610" alt="Restore editor with a split photo comparison and adjustment controls.">
         <figcaption>Drag the divider to compare the original and edited photo.</figcaption>
       </figure>
     </section>
+    <section class="tutorial" id="tutorial" aria-labelledby="tutorial-heading">
+      <div>
+        <h2 id="tutorial-heading">Why use Restore?</h2>
+        <p>On an old photo, a small detail can be part of the history. In one street-photo test, a generative edit sharpened the image and added lettering to a storefront post.</p>
+        <p>Restore gives you a Strength slider and a split view so you can see what changes. Your photos stay on your Mac, and you export a separate copy.</p>
+        <p><a href="https://youtu.be/G5KnrMsb-Yk">Watch the one-minute tutorial on YouTube</a> · English captions</p>
+      </div>
+      <div class="tutorial-player">
+        <a id="tutorial-cover" class="tutorial-cover" href="https://youtu.be/G5KnrMsb-Yk" data-embed="https://www.youtube-nocookie.com/embed/G5KnrMsb-Yk?autoplay=1&amp;cc_load_policy=1" aria-label="Play How to Restore Old Photos on a Mac">
+          <img src="assets/tutorial.jpg" width="1280" height="720" loading="lazy" alt="">
+          <span class="play-label" aria-hidden="true">▶ Play tutorial</span>
+        </a>
+      </div>
+    </section>
     <section class="features" id="features" aria-labelledby="feature-heading">
       <h2 id="feature-heading">From scan to saved copy</h2>
       <div class="cards">
         <article><h3>Restore</h3><p>Reduce noise with DnCNN. Adjust the strength to keep the detail you want.</p></article>
         <article><h3>Colorize</h3><p>Use DDColor Tiny to estimate colors. Dial back the effect with the color slider.</p></article>
-        <article><h3>Enlarge</h3><p>Scale an image up to 2× and sharpen it. Pan at full zoom to inspect the result.</p></article>
+        <article><h3>Enlarge</h3><p>Scale an image up to 2× and sharpen existing edges. Zoom and drag the photo to inspect the result.</p></article>
       </div>
     </section>
     <section class="details" aria-labelledby="privacy">
       <div><h2 id="privacy">Your photos stay on your Mac.</h2><p>Restore includes its models and processes photos offline. Open JPEG, PNG, TIFF, HEIC, or WebP. Export PNG, JPEG, or TIFF.</p></div>
-      <div><h2>About the preview</h2><p>The installer uses an ad hoc signature. macOS may block it at first launch. The release notes include the checksum and a link to build instructions.</p><a href="https://github.com/tvcnet/image-restore/releases">Read the release notes</a></div>
+      <div><h2>Installing Restore</h2><p>The installer uses an ad hoc signature. macOS may block it at first launch. The release notes include the checksum and a link to build instructions.</p><a href="https://github.com/tvcnet/image-restore/releases/latest">Read the release notes</a></div>
     </section>
   </main>
-  <footer class="wrap footer"><p>Developed by Jim Walker, @hackrepair<br>Never for sale. But your <a href="https://hackrepair.com/donations/buy-jim-a-coffee">donation</a> is appreciated</p><a href="https://github.com/tvcnet/image-restore/issues">Report an issue</a></footer>
+  <footer class="wrap footer"><div><p><a href="https://tvcnet.com/">Sponsored by TVC.Net</a><br>Developed by Jim Walker, @hackrepair<br>Never for sale. But your <a href="https://hackrepair.com/donations/buy-jim-a-coffee">donation</a> is appreciated</p><p><a href="#tutorial">Learn more...</a></p></div><a href="https://github.com/tvcnet/image-restore/issues">Report an issue</a></footer>
 </body>
 </html>
