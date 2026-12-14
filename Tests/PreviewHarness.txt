@@ -1,0 +1,42 @@
+import SwiftUI
+
+@main struct PreviewHarness {
+    @MainActor static func main() throws {
+        let _ = NSApplication.shared
+        let s = Session.shared
+        let w = NSWindow(contentRect:NSRect(x:0,y:0,width:1080,height:720),styleMask:[.titled,.resizable],backing:.buffered,defer:false)
+        var width = 1080.0, height = 720.0
+        func capture<V:View>(_ view:V, _ name:String) throws {
+            let v = NSHostingView(rootView:view.frame(width:width,height:height))
+            w.contentView = v
+            v.frame = NSRect(x:0,y:0,width:width,height:height)
+            v.layoutSubtreeIfNeeded()
+            RunLoop.current.run(until:Date().addingTimeInterval(0.25))
+            let rep = v.bitmapImageRepForCachingDisplay(in:v.bounds)!
+            v.cacheDisplay(in:v.bounds,to:rep)
+            try rep.representation(using:.png,properties:[:])!.write(to:URL(fileURLWithPath:"build/\(name).png"))
+        }
+        try capture(Welcome(session:s).environment(\.colorScheme,.light),"Welcome")
+        try capture(Welcome(session:s).environment(\.colorScheme,.dark),"WelcomeDark")
+        width = 900; height = 610
+        try capture(Welcome(session:s).environment(\.colorScheme,.dark),"WelcomeCompact")
+        width = 1080; height = 720
+        let p = try Photo.read(asset("grandma_before"))
+        s.photo = p
+        try capture(Editor(s:s,photo:p),"Editor")
+        let l = try Engine.prepare(p,Recipe(mode:.color))
+        s.processingSummary = "Restore + color · " + l.method
+        s.layers = l; s.result = try Engine.blend(l,strength:60,color:100)
+        try capture(Editor(s:s,photo:p),"Result")
+        try capture(Editor(s:s,photo:p).environment(\.colorScheme,.dark),"ResultDark")
+        width = 900; height = 610
+        try capture(Editor(s:s,photo:p),"ResultCompact")
+        s.zoom = 2
+        for mode in DisplayMode.allCases {
+            s.display = mode
+            try capture(Editor(s:s,photo:p),"Zoom200-\(mode.rawValue)")
+        }
+        s.expanded = true
+        try capture(Editor(s:s,photo:p),"Zoom200-Expanded")
+    }
+}

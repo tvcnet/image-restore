@@ -1,0 +1,23 @@
+name: macOS checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Install WebP fixture encoder
+        run: command -v cwebp >/dev/null || brew install webp
+      - name: Test
+        run: ./test.sh
+      - name: Build and verify the app
+        run: ./build.sh

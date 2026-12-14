@@ -1,0 +1,10 @@
+Restore includes the following models converted to Core ML with half-precision weights and 256 x 256 inputs.
+
+DnCNN color blind denoiser by Kai Zhang et al.
+https://github.com/cszn/KAIR/releases/download/v1.0/dncnn_color_blind.pth
+See DnCNN-LICENSE.txt.
+
+DDColor Tiny, paper checkpoint, by Xiaoyang Kang et al.
+https://huggingface.co/piddnad/ddcolor_paper_tiny
+https://github.com/piddnad/DDColor
+See DDColor-LICENSE.txt.
